@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bandhan — Marriage Registration Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- Header section -->
+    <header class="header">
+      <div class="headertext">
+        <p class="brand">Bandhan</p>
+        <h1>Marriage Registration Helper</h1>
+        <p class="subtitle">Organize your documents and plan your visit to the local registrar.</p>
+      </div>
+
+      <div class="photo">
+        <img src="bs.jpeg" alt="Hands joined during a wedding ceremony">
+      </div>
+    </header>
+
+    <!-- Important notice -->
+    <p class="notice">
+      <strong>Notice:</strong> Appointment availability and fee estimates vary by location and should be confirmed directly with your local registrar.
+    </p>
+
+    <!-- Cards container -->
+    <div class="cards">
+
+      <!-- Card 1: Marriage Act Selector with Timeline Guide -->
+      <section class="card">
+        <h2>1. Marriage Act Selector</h2>
+
+        <label class="label" for="act">Select applicable act:</label>
+        <select id="act" onchange="changeAct()">
+          <option value="hindu">Hindu Marriage Act</option>
+          <option value="special">Special Marriage Act / Court Marriage</option>
+        </select>
+
+        <p id="description" class="info-box">
+          Hindu Marriage Act: Registered after wedding rituals. Timeline: 2 to 4 working days (No 30-day notice needed).
+        </p>
+      </section>
+
+      <!-- Card 2: Mandatory Document Checklist -->
+      <section class="card" id="documents">
+        <h2>2. Document Checklist</h2>
+
+        <div class="checklist">
+          <label class="item">
+            <input type="checkbox" class="document" onchange="countItems()">
+            <span>Bride & Groom Age Proofs</span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox" class="document" onchange="countItems()">
+            <span>Address Proofs</span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox" class="document" onchange="countItems()">
+            <span>Marriage Invitation Card</span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox" class="document" onchange="countItems()">
+            <span>Joint Wedding Photos</span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox" class="document" onchange="countItems()">
+            <span>3 Witnesses ID Proofs</span>
+          </label>
+        </div>
+
+        <p id="count">0 of 5 items checked</p>
+        <div class="progress-bar">
+          <span id="progress"></span>
+        </div>
+      </section>
+
+      <!-- Card 3: Appointment Booking with Morning Slots -->
+      <section class="card" id="appointment">
+        <h2>3. Appointment Booking</h2>
+
+        <label class="label" for="date">Select preferred date:</label>
+        <input type="date" id="date">
+
+        <label class="label" for="time">Available morning verification slots:</label>
+        <select id="time">
+          <option value="9:00 AM">9:00 AM</option>
+          <option value="9:30 AM">9:30 AM</option>
+          <option value="10:00 AM">10:00 AM</option>
+          <option value="10:30 AM">10:30 AM</option>
+          <option value="11:00 AM">11:00 AM</option>
+        </select>
+
+        <button type="button" onclick="showPlan()">Show Visit Plan</button>
+
+        <p id="plan"></p>
+        <small>For personal planning only. This does not book an appointment.</small>
+      </section>
+
+      <!-- Card 4: Fee Calculator -->
+      <section class="card">
+        <h2>4. Fee Calculator</h2>
+
+        <label class="item">
+          <input type="checkbox" id="urgent" onchange="changeFee()">
+          <span>Urgent 24-Hour Tatkal processing fee</span>
+        </label>
+
+        <p class="fee-display">Estimated fee: <strong>₹<span id="fee">150</span></strong></p>
+        <small>Standard Fee: ₹150 | Urgent 24-Hour Tatkal: ₹1,000</small>
+      </section>
+
+    </div>
+
+    <!-- Footer note -->
+    <footer>
+      Bandhan — Marriage Registration Helper. Confirm all requirements, timings, and fees with your local registrar.
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
